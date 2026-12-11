@@ -103,9 +103,3 @@ El tráfico legítimo desde Kali continuó funcionando: dos pings al servidor re
 4. En R1 aplica las líneas de ACL y uRPF que aparecen en `configs/Router1.cfg` a `FastEthernet0/0.46`.
 5. Repite el comando de tres paquetes. En R1 consulta `show ip interface FastEthernet0/0.46` y `show access-lists ANTI-SPOOF-KALI-IN`; el servidor no debe registrar el origen falsificado.
 6. Desde Kali envía un datagrama legítimo con `printf 'prueba-legitima\n' > /dev/udp/192.168.45.10/9999` y ejecuta `ping -c 2 192.168.45.10`. El servidor debe recibir el UDP y contestar los pings.
-
-> Las direcciones asignadas a las interfaces de los contenedores son temporales y deben volver a configurarse si se detienen/recrean. Los equipos Cisco conservan su configuración en NVRAM.
-
-## Video y entrega
-
-El video se publicará en YouTube después de grabar la demostración en vivo con fecha/hora, rostro y voz del estudiante, dentro del límite de 10 minutos. El enlace se colocará al inicio de este README y en el archivo `StarlinCampusano_20221745_EF.txt` una vez que el autor comparta el enlace final.
