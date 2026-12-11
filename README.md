@@ -1,6 +1,6 @@
 # Examen Final — ataque de suplantación y mitigación
 
-**Video demostrativo:** se añadirá aquí cuando Starlin Campusano grabe y publique la demostración en YouTube.
+**Video demostrativo:** [Examen Final — ataque de suplantación y mitigación](https://youtu.be/jT6BWOttwXs)
 
 **Estudiante:** Starlin Campusano  
 **Matrícula:** 20221745  
@@ -72,7 +72,7 @@ La ACL restringe las fuentes válidas que pueden ingresar desde el segmento Kali
 
 ### Resultado posterior
 
-Con solo uRPF activo, dos paquetes falsificados aumentaron el contador de verificación a **2 descartes** (`show ip interface FastEthernet0/0.46`; también `show ip traffic`). Con ambas protecciones restauradas, la ACL registró **3 coincidencias** en la regla que niega 192.168.45.0/24 al repetir el envío falsificado. El servidor no recibió esos paquetes posteriores.
+Con uRPF activo y la ACL separada para comprobar el control, un paquete falsificado elevó el contador de la interfaz a **1 descarte** (`show ip interface FastEthernet0/0.46`). Al cierre, `show ip traffic` mostró **3 descartes uRPF acumulados** en el router. Con ambas protecciones activas, la ACL registró **3 coincidencias** en la regla que niega 192.168.45.0/24 al repetir el envío falsificado; el log de IOS confirmó que descartó esos tres datagramas. El servidor no los recibió.
 
 El tráfico legítimo desde Kali continuó funcionando: dos pings al servidor respondieron y un datagrama UDP con origen real 192.168.46.10 fue recibido por el capturador. La regla de permiso de la ACL contabilizó los paquetes legítimos.
 
